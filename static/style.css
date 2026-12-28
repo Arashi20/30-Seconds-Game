@@ -137,6 +137,11 @@ input:focus, select:focus { outline: none; border-color: var(--bg-2); }
 .mode.on { border-color: var(--bg-2); background: #ece6ff; box-shadow: 0 4px 0 var(--bg-2); }
 .mode-icon { font-size: 1.8rem; line-height: 1.1; }
 .mode-icon.big { font-size: 3rem; margin-bottom: 4px; }
+.mode-pick.three { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mode-pick.three .mode { padding: 10px 4px; }
+.mode-pick.three .mode small { font-size: 0.72rem; }
+/* Pantomime: the one word to act out, big enough to read at a glance */
+.panto-word { font-size: 2rem; font-weight: 700; margin: 14px 0; padding: 18px 12px; background: var(--soft); border: 3px solid var(--line); border-radius: 16px; overflow-wrap: anywhere; }
 
 /* ---------- Theme chips ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }

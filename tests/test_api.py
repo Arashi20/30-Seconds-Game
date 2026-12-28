@@ -93,9 +93,9 @@ def test_unknown_player_socket_is_told_room_is_gone():
 
 
 def test_timer_runs_out_by_itself(monkeypatch):
-    import app.main as main
+    import app.game as game
 
-    monkeypatch.setattr(main, "TURN_SECONDS", 0.3)
+    monkeypatch.setattr(game, "TURN_SECONDS", 0.3)
     res = client.post("/api/rooms", json={"name": "H", "lang": "en"}).json()
     code, host = res["code"], res["player_id"]
     for n in ("A", "B", "C"):

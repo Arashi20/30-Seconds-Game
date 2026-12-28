@@ -17,11 +17,13 @@ from pathlib import Path
 
 TURN_SECONDS = 30
 # Blitz!: one long turn per team in which you clear as many cards as you can.
-STYLES = ("classic", "blitz")
+# Pantomime: act out one word without talking, in 45 or 60 seconds.
+STYLES = ("classic", "blitz", "pantomime")
 BLITZ_SECONDS = 120
+PANTOMIME_SECONDS = (45, 60)
 SKIP_PENALTY_SECONDS = 3  # cards are hidden this long after a skip
 SET_BONUS = 3  # extra points for guessing all 5 cards of a set
-DEFAULT_ROUNDS = 3  # blitz with teams: turns per team
+DEFAULT_ROUNDS = 3  # blitz/pantomime with teams: turns per team
 WORDS_PER_CARD = 5
 DIE_FACES = (0, 0, 1, 1, 2, 2)  # the original die: two blanks, two 1s, two 2s
 DEFAULT_TARGET = 30
@@ -131,11 +133,14 @@ class Room:
         mode: str = "teams",
         style: str = "classic",
         rounds: int = DEFAULT_ROUNDS,
+        seconds: int = PANTOMIME_SECONDS[-1],
     ):
         if mode not in MODES:
             raise GameError("Unknown game mode")
         if style not in STYLES:
             raise GameError("Unknown game type")
+        if style == "pantomime" and seconds not in PANTOMIME_SECONDS:
+            raise GameError("Choose 45 or 60 seconds")
         if not 1 <= rounds <= 10:
             raise GameError("Choose 1 to 10 rounds")
         if mode == "solo":
@@ -149,9 +154,10 @@ class Room:
         self.mode = mode
         self.style = style
         self.rounds = rounds
+        self.seconds = seconds
         self.num_teams = num_teams
         self.target = target
-        self.turns_played = [0] * num_teams  # blitz with teams
+        self.turns_played = [0] * num_teams  # fixed-rounds games with teams
         self.tie = False
         self.rng = rng or random.Random()
         self.private_deck = rng is not None  # tests: private, reproducible deck
@@ -310,13 +316,28 @@ class Room:
 
     @property
     def turn_seconds(self) -> int:
-        return BLITZ_SECONDS if self.style == "blitz" else TURN_SECONDS
+        if self.style == "blitz":
+            return BLITZ_SECONDS
+        if self.style == "pantomime":
+            return self.seconds
+        return TURN_SECONDS
+
+    @property
+    def fixed_rounds(self) -> bool:
+        """Blitz and pantomime: every team plays the same number of turns."""
+        return self.style in ("blitz", "pantomime")
+
+    @property
+    def words_per_turn(self) -> int:
+        return 1 if self.style == "pantomime" else WORDS_PER_CARD
 
     def _score(self, turn: Turn) -> int:
         if self.style == "blitz":
             # 1 point per word, +SET_BONUS when the current set is complete.
             full = len(turn.hits) == WORDS_PER_CARD
             return turn.banked + len(turn.hits) + (SET_BONUS if full else 0)
+        if self.style == "pantomime":
+            return len(turn.hits)  # 1 point if the word was guessed
         return max(0, len(turn.hits) - turn.die)
 
     def toggle_word(self, player_id: str, index: int, now: float | None = None) -> None:
@@ -340,6 +361,8 @@ class Room:
             turn.full_sets += 1
             turn.words = self._draw(WORDS_PER_CARD)
             turn.hits = set()
+        elif self.style == "pantomime" and turn.hits:
+            self.finish_turn()  # the one word is guessed: stop the clock
 
     def skip_set(self, player_id: str, now: float | None = None) -> float:
         """Blitz: give up on the current set. Guessed words still count; the new
@@ -403,7 +426,7 @@ class Room:
             self.round_scores.append(score)
             self._new_turn()
             return
-        if self.style == "blitz":
+        if self.fixed_rounds:
             # Every team plays a fixed number of turns; highest total wins.
             self.positions[turn.team] += score
             self.turns_played[turn.team] += 1
@@ -457,8 +480,8 @@ class Room:
             team=team,
             describer_id=describer.id,
             describer_name=describer.name,
-            die=0 if self.style == "blitz" else self.rng.choice(DIE_FACES),
-            words=self._draw(WORDS_PER_CARD),
+            die=self.rng.choice(DIE_FACES) if self.style == "classic" else 0,
+            words=self._draw(self.words_per_turn),
         )
 
     def _draw(self, n: int) -> list[str]:
@@ -506,6 +529,7 @@ class Room:
             "mode": self.mode,
             "style": self.style,
             "rounds": self.rounds,
+            "seconds": self.seconds,
             "turns_played": self.turns_played,
             "tie": self.tie,
             "set_bonus": SET_BONUS,

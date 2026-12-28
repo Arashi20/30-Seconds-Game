@@ -55,12 +55,15 @@
 
       <div class="card">
         <h2 data-t="newGame"></h2>
-        <div class="mode-pick" role="radiogroup">
+        <div class="mode-pick three" role="radiogroup">
           <button type="button" class="mode on" data-style="classic" role="radio" aria-checked="true">
             <span class="mode-icon">⏱️</span><strong data-t="styleClassic"></strong><small data-t="styleClassicHint"></small>
           </button>
           <button type="button" class="mode" data-style="blitz" role="radio" aria-checked="false">
             <span class="mode-icon">⚡</span><strong data-t="styleBlitz"></strong><small data-t="styleBlitzHint"></small>
+          </button>
+          <button type="button" class="mode" data-style="pantomime" role="radio" aria-checked="false">
+            <span class="mode-icon">🎭</span><strong data-t="stylePanto"></strong><small data-t="stylePantoHint"></small>
           </button>
         </div>
         <div class="mode-pick" role="radiogroup">
@@ -93,6 +96,11 @@
             </select>
           </label>
         </div>
+        <label id="seconds-label" hidden><span data-t="seconds"></span>
+          <select id="seconds">
+            <option value="45">45</option><option value="60" selected>60</option>
+          </select>
+        </label>
         <label id="password-row" hidden><span data-t="password"></span>
           <input id="password" type="password" autocomplete="current-password">
         </label>
@@ -124,6 +132,11 @@
         <h2 data-t="styleBlitz"></h2>
         <p class="hint" data-t="blitzRules"></p>
         <p class="hint" data-t="blitzThemes"></p>
+      </div>
+      <div id="panto-card" class="card center" hidden>
+        <div class="mode-icon big">🎭</div>
+        <h2 data-t="stylePanto"></h2>
+        <p id="panto-rules" class="hint"></p>
       </div>
       <div id="themes-card" class="card">
         <h2 data-t="themesTitle"></h2>
