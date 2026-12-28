@@ -31,6 +31,9 @@ LANGUAGES = ("nl", "en", "fa")  # fa = Finglish: Persian in Latin letters
 WORDS_DIR = Path(__file__).parent / "words"
 # Theme ids, as used after "## " in the word files. The page shows their names.
 THEMES = ("people", "characters", "places", "food", "animals", "sports", "everyday", "fun", "nature")
+# Pantomime has its own deck (words/pantomime/<lang>.txt): only things you can act out.
+PANTO_THEMES = ("actions", "jobs", "animals", "sports", "objects", "emotions")
+DECKS = {"classic": THEMES, "pantomime": PANTO_THEMES}
 MODES = ("teams", "solo")  # solo = one phone: a game master describes, everyone guesses
 
 
@@ -38,13 +41,14 @@ class GameError(Exception):
     """Raised on an invalid action; the message is shown to the player."""
 
 
-def load_themes(lang: str) -> dict[str, list[str]]:
+def load_themes(lang: str, deck: str = "classic") -> dict[str, list[str]]:
     """Words per theme. A line "## <theme>" starts a theme; other # lines are comments."""
     if lang not in LANGUAGES:
         raise GameError(f"Unknown language: {lang}")
-    themes: dict[str, list[str]] = {t: [] for t in THEMES}
+    themes: dict[str, list[str]] = {t: [] for t in DECKS[deck]}
+    path = WORDS_DIR / f"{lang}.txt" if deck == "classic" else WORDS_DIR / deck / f"{lang}.txt"
     current = None
-    for line in (WORDS_DIR / f"{lang}.txt").read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line.startswith("## "):
             current = line[3:].strip()
@@ -57,10 +61,10 @@ def load_themes(lang: str) -> dict[str, list[str]]:
     return {t: list(dict.fromkeys(ws)) for t, ws in themes.items()}
 
 
-def load_words(lang: str, themes: tuple[str, ...] | None = None) -> list[str]:
+def load_words(lang: str, themes: tuple[str, ...] | None = None, deck: str = "classic") -> list[str]:
     """All words of a language, or only those of the given themes."""
-    by_theme = load_themes(lang)
-    picked = [w for t in (themes or THEMES) for w in by_theme[t]]
+    by_theme = load_themes(lang, deck)
+    picked = [w for t in (themes or DECKS[deck]) for w in by_theme[t]]
     return list(dict.fromkeys(picked))  # dedupe, keep order
 
 
@@ -87,10 +91,10 @@ class Deck:
 _shared_decks: dict[tuple, Deck] = {}
 
 
-def shared_deck(lang: str, themes: tuple[str, ...] | None = None) -> Deck:
-    key = (lang, themes)
+def shared_deck(lang: str, themes: tuple[str, ...] | None = None, deck: str = "classic") -> Deck:
+    key = (lang, themes, deck)
     if key not in _shared_decks:
-        _shared_decks[key] = Deck(load_words(lang, themes), random.Random())
+        _shared_decks[key] = Deck(load_words(lang, themes, deck), random.Random())
     return _shared_decks[key]
 
 
@@ -162,7 +166,9 @@ class Room:
         self.rng = rng or random.Random()
         self.private_deck = rng is not None  # tests: private, reproducible deck
         self.themes: tuple[str, ...] | None = None  # None = all themes
-        self.theme_counts = {t: len(ws) for t, ws in load_themes(lang).items()}
+        self.deck_kind = "pantomime" if style == "pantomime" else "classic"
+        self.theme_ids = DECKS[self.deck_kind]
+        self.theme_counts = {t: len(ws) for t, ws in load_themes(lang, self.deck_kind).items()}
         self._build_deck()
         self.round_scores: list[int] = []  # solo mode: points per round
         self.players: dict[str, Player] = {}
@@ -268,19 +274,19 @@ class Room:
         if self.phase == "playing":
             raise GameError("Choose themes before the game starts")
         if themes:
-            if any(t not in THEMES for t in themes):
+            if any(t not in self.theme_ids for t in themes):
                 raise GameError("Unknown theme")
-            picked = tuple(t for t in THEMES if t in themes)  # canonical order
-            self.themes = None if len(picked) == len(THEMES) else picked
+            picked = tuple(t for t in self.theme_ids if t in themes)  # canonical order
+            self.themes = None if len(picked) == len(self.theme_ids) else picked
         else:
             self.themes = None
         self._build_deck()
 
     def _build_deck(self) -> None:
         if self.private_deck:
-            self.deck = Deck(load_words(self.lang, self.themes), self.rng)
+            self.deck = Deck(load_words(self.lang, self.themes, self.deck_kind), self.rng)
         else:
-            self.deck = shared_deck(self.lang, self.themes)
+            self.deck = shared_deck(self.lang, self.themes, self.deck_kind)
         self.all_words = self.deck.words
 
     def team_members(self, team: int) -> list[Player]:

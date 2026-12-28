@@ -1,0 +1,340 @@
+# Pantomime-woorden (Nederlands): alleen dingen die je zonder praten kunt uitbeelden.
+# Eén woord per regel. Regels die met # beginnen worden genegeerd.
+# Een regel '## thema' zet alle woorden eronder in dat thema (zie PANTO_THEMES in app/game.py).
+# Geen landen, namen of abstracte begrippen: kun je het niet binnen een minuut laten zien, dan hoort het hier niet.
+
+## actions
+tanden poetsen
+douchen
+niezen
+gapen
+slapen
+snurken
+wakker worden
+aankleden
+veters strikken
+haren kammen
+scheren
+make-up opdoen
+spaghetti eten
+drinken met een rietje
+soep eten
+banaan pellen
+ei breken
+pannenkoek omdraaien
+uien snijden
+afwassen
+stofzuigen
+strijken
+was ophangen
+dweilen
+bed opmaken
+selfie maken
+appen
+bellen
+typen
+boek lezen
+brief schrijven
+muur verven
+spijker inslaan
+hout zagen
+gat graven
+planten water geven
+autorijden
+fietsen
+paardrijden
+roeien
+wachten op de bus
+taxi aanhouden
+hond uitlaten
+ladder beklimmen
+oversteken
+touwtjespringen
+ballon opblazen
+kaarsjes uitblazen
+cadeau openmaken
+cadeau inpakken
+klappen
+zwaaien
+knuffelen
+zoenen
+geheimpje fluisteren
+huilen
+lachen
+op je tenen lopen
+verstoppen
+zweten in de zon
+rillen van de kou
+uitglijden over een bananenschil
+op een Lego-steentje stappen
+gestoken worden door een bij
+zware dozen tillen
+auto duwen
+touwtrekken
+sneeuwbal gooien
+sneeuwpop maken
+zandkasteel bouwen
+kampvuur aansteken
+marshmallows roosteren
+tent opzetten
+vissen
+koe melken
+kippen voeren
+door een verrekijker kijken
+jongleren
+verstoppertje spelen
+fietsband plakken
+boodschappen doen
+
+## jobs
+tandarts
+dokter
+verpleegkundige
+chirurg
+brandweerman
+politieagent
+kok
+ober
+barista
+bakker
+slager
+kapper
+piloot
+stewardess
+buschauffeur
+taxichauffeur
+postbode
+boer
+tuinman
+bouwvakker
+loodgieter
+elektricien
+schilder
+fotograaf
+leraar
+schoonmaker
+strandwacht
+astronaut
+soldaat
+rechter
+caissière
+beveiliger
+dj
+zanger
+drummer
+dirigent
+balletdanser
+clown
+goochelaar
+mime-artiest
+model
+sportschoolcoach
+scheidsrechter
+cowboy
+piraat
+ridder
+superheld
+dierenverzorger
+glazenwasser
+verkeersregelaar
+wetenschapper
+tatoeëerder
+houthakker
+Sinterklaas
+
+## animals
+aap
+gorilla
+olifant
+giraf
+leeuw
+tijger
+kat
+hond
+paard
+koe
+varken
+schaap
+geit
+kip
+haan
+eend
+pinguïn
+flamingo
+uil
+arend
+papegaai
+pauw
+slang
+krokodil
+kikker
+schildpad
+vis
+haai
+walvis
+dolfijn
+octopus
+krab
+kwal
+kangoeroe
+konijn
+eekhoorn
+muis
+beer
+kameel
+vleermuis
+spin
+vlinder
+bij
+mug
+slak
+zeehond
+struisvogel
+luiaard
+specht
+egel
+
+## sports
+voetbal
+basketbal
+tennis
+volleybal
+honkbal
+golf
+boksen
+karate
+worstelen
+schermen
+boogschieten
+zwemmen
+duiken
+surfen
+skiën
+snowboarden
+schaatsen
+skateboarden
+wielrennen
+marathon lopen
+hoogspringen
+verspringen
+polsstokhoogspringen
+speerwerpen
+gewichtheffen
+bowlen
+darten
+biljarten
+tafeltennis
+badminton
+klimmen
+yoga
+turnen
+hoelahoepen
+vliegeren
+kanoën
+parachutespringen
+bungeejumpen
+gitaar spelen
+piano spelen
+viool spelen
+dansen
+breien
+tuinieren
+schaken
+bodybuilden
+korfbal
+hockey
+
+## objects
+paraplu
+telefoon
+tandenborstel
+schaar
+fototoestel
+bril
+horloge
+sleutel
+ladder
+hamer
+zaag
+bezem
+stofzuiger
+strijkijzer
+föhn
+spiegel
+kaars
+ballon
+boek
+potlood
+rugzak
+koffer
+winkelwagen
+kruiwagen
+helikopter
+vliegtuig
+raket
+trein
+boot
+auto
+afstandsbediening
+deur
+raam
+stoel
+bed
+koelkast
+wasmachine
+magnetron
+waterkoker
+koekenpan
+lepel
+vork
+kopje thee
+pizza
+ijsje
+banaan
+hoed
+schoenen
+handschoenen
+sjaal
+zonnebril
+koptelefoon
+microfoon
+trompet
+jojo
+ventilator
+grasmaaier
+wc
+klomp
+windmolen
+
+## emotions
+blij
+verdrietig
+boos
+bang
+verrast
+verveeld
+moe
+zenuwachtig
+trots
+verlegen
+in de war
+walgen
+opgewonden
+jaloers
+verliefd
+beschaamd
+chagrijnig
+opgelucht
+hongerig
+dorstig
+ziek
+koud
+warm
+dronken
+duizelig
+ongeduldig
+gestrest
+lui
+liefdesverdriet
+nieuwsgierig
+propvol na het eten

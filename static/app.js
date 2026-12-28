@@ -51,6 +51,7 @@ const STRINGS = {
     th_people: "Famous people", th_characters: "Characters", th_places: "Places", th_food: "Food & drink",
     th_animals: "Animals", th_sports: "Sports & hobbies", th_everyday: "Everyday life",
     th_fun: "Outings, parties & games", th_nature: "Nature & weather",
+    th_actions: "Actions", th_jobs: "Professions", th_objects: "Objects", th_emotions: "Emotions",
     soloTurn: "Describe! Everyone guesses 🗣️", round: (n) => `Round ${n}`, points: (n) => `${n} point${n === 1 ? "" : "s"}`,
     nextRound: "Next round", endGame: "End game", gameOver: "Game over!",
     soloStats: (rounds, best) => `${rounds} round${rounds === 1 ? "" : "s"} played · best round: ${best}`,
@@ -118,6 +119,7 @@ const STRINGS = {
     th_people: "Bekende mensen", th_characters: "Figuren", th_places: "Plaatsen", th_food: "Eten & drinken",
     th_animals: "Dieren", th_sports: "Sport & hobby's", th_everyday: "Dagelijks leven",
     th_fun: "Uitjes, feest & spel", th_nature: "Natuur & weer",
+    th_actions: "Doe-woorden", th_jobs: "Beroepen", th_objects: "Voorwerpen", th_emotions: "Emoties",
     soloTurn: "Omschrijven maar! Iedereen raadt 🗣️", round: (n) => `Ronde ${n}`, points: (n) => `${n} punt${n === 1 ? "" : "en"}`,
     nextRound: "Volgende ronde", endGame: "Stoppen", gameOver: "Klaar!",
     soloStats: (rounds, best) => `${rounds} ronde${rounds === 1 ? "" : "s"} gespeeld · beste ronde: ${best}`,
@@ -168,7 +170,6 @@ let createMode = "teams"; // home screen choice: "teams" or "solo"
 let createStyle = "classic"; // home screen choice: "classic", "blitz" or "pantomime"
 let localBlockEnd = null; // blitz: performance.now() when skipped-to cards show
 let seenFullSets = 0; // blitz: full sets already celebrated this turn
-const THEMES = ["people", "characters", "places", "food", "animals", "sports", "everyday", "fun", "nature"];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -386,7 +387,7 @@ function renderThemes() {
   const chosen = state.themes; // null = all themes
   const host = isHost();
   let html = `<button class="chip ${chosen ? "" : "on"}" data-theme="all" ${host ? "" : "disabled"}>${t("allThemes")}</button>`;
-  for (const id of THEMES) {
+  for (const id of Object.keys(state.theme_counts)) { // the room's deck decides which themes exist
     const on = chosen && chosen.includes(id);
     html += `<button class="chip ${on ? "on" : ""}" data-theme="${id}" ${host ? "" : "disabled"}>${t(`th_${id}`)} <span class="count">${state.theme_counts[id]}</span></button>`;
   }

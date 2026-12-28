@@ -59,7 +59,7 @@ A third game type. Choose **🎭 Pantomime** under **Start a new game**:
 - Each turn the actor gets **one word** and acts it out: **no talking, no sounds, no pointing** at things in the room.
 - The host picks **45 or 60 seconds** per turn (default 60).
 - The actor taps **Guessed! 🎉** when the team gets it: the clock stops and the team scores **+1**. **Give up** ends the turn with 0. Run out of time and it's 0 too.
-- No die. Themes work as usual (famous people and films are great for this).
+- No die. Pantomime has its **own deck** of things that are easy to act out (about 300 words per language, also in Finglish), with its own themes: actions, professions, animals, sports & hobbies, objects and emotions. The host can filter them in the lobby as usual.
 - **Teams:** a fixed number of **rounds** like Blitz; the highest total wins, and a tie is possible 🤝.
 - **One phone:** rounds with a running total, until you tap **End game**.
 
@@ -281,7 +281,7 @@ What's covered:
 - the create-room password: only required when `CREATE_PASSWORD` is set, never needed to join
 - one-phone mode: nobody can join, the running total and rounds are kept with no finish line, and ending the game counts the last round
 - Blitz: a full set scores 5 + 3 and deals new cards at once; a skip keeps the guessed words, hides the new set for 3 seconds and never brings the old set back; teams play a fixed number of rounds (with winner or tie); one-phone Blitz keeps a running total; Blitz has no themes, and skipping only exists in Blitz
-- Pantomime: one word per turn and no die, only 45 or 60 seconds allowed, a guessed word stops the clock and scores 1 (and can be corrected in review), teams play a fixed number of rounds with themes
+- Pantomime: its own deck (big, no near-duplicates, a word in only one theme, at least 30 words per theme), and classic games keep the normal deck; one word per turn and no die, only 45 or 60 seconds allowed, a guessed word stops the clock and scores 1 (and can be corrected in review), teams play a fixed number of rounds with themes
 - themes: every word has a known theme, only the host can pick them (and only before the game), cards come only from the chosen themes, and "all" or "none" means the full deck
 - idle games close after 30 minutes without real actions, even if a forgotten tab keeps sending heartbeats
 - the home-screen app setup: manifest, icons and iPhone tags are served correctly
@@ -319,7 +319,9 @@ The words are plain text files, **one word per line**:
 
 A line like `## food` starts a **theme**: every word below it belongs to that theme, until the next `## ...` line. The theme ids are `people`, `characters`, `places`, `food`, `animals`, `sports`, `everyday`, `fun` and `nature` (listed in `THEMES` in `app/game.py`). Put new words under the theme they fit. Other lines starting with `#` are comments and are ignored. Duplicates are removed automatically. Add your friends' names, inside jokes, favourite series… then restart the server (or push, if you're on Railway). Run `python -m pytest` afterwards as a quick sanity check.
 
-Want another language? Add for example `app/words/de.txt` (with the same `## theme` sections) and add `"de"` to `LANGUAGES` in `app/game.py` and to the language dropdown in `static/index.html`.
+**Pantomime** has its own word files in `app/words/pantomime/` (`nl.txt`, `en.txt`, `fa.txt`), with the themes `actions`, `jobs`, `animals`, `sports`, `objects` and `emotions` (`PANTO_THEMES` in `app/game.py`). Only add words one person can act out in under a minute without talking: no countries, names or abstract ideas.
+
+Want another language? Add for example `app/words/de.txt` (with the same `## theme` sections) plus `app/words/pantomime/de.txt`, and add `"de"` to `LANGUAGES` in `app/game.py` and to the language dropdown in `static/index.html`.
 
 ---
 
