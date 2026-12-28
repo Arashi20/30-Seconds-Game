@@ -1,0 +1,311 @@
+# Pantomime deck (Finglish: Persian in Latin letters): only words you can act out without talking.
+# One word per line. Lines starting with # are ignored.
+# A line '## theme' puts all words below it in that theme (see PANTO_THEMES in app/game.py).
+# Finglish spelling varies (kh/gh/sh/ch, oo or u); we use the most common, readable one.
+
+## actions
+mesvak zadan
+doosh gereftan
+atse kardan
+khamyaze keshidan
+khabidan
+khorpof kardan
+bidar shodan
+lebas pooshidan
+band-e kafsh bastan
+moo shooneh kardan
+rish tarashidan
+arayesh kardan
+ash khordan
+chaee khordan
+chaee rikhtan
+sabzi pak kardan
+piaz khord kardan
+zarf shostan
+jaroo kardan
+otoo kardan
+rakhtekhab pahn kardan
+sofreh pahn kardan
+selfie gereftan
+telefon zadan
+ketab khoondan
+nameh neveshtan
+divar rang kardan
+mikh koobidan
+choob arreh kardan
+gol ab dadan
+ranandegi kardan
+asb savari
+montazer-e otoboos
+taxi gereftan
+sag gardoondan
+az pelleh raftan bala
+tanab bazi
+badkonak bad kardan
+sham-e tavalod foot kardan
+kado baz kardan
+dast zadan
+dast tekoon dadan
+baghal kardan
+boos kardan
+dar goosh pech pech kardan
+gerye kardan
+khandidan
+ghayem shodan
+az sarma larzidan
+roo poost-e moz sor khordan
+zanboor nish zadan
+jabe-ye sangin bolan kardan
+mashin hol dadan
+barf bazi
+adam barfi dorost kardan
+atash roshan kardan
+chador zadan
+mahigiri
+gav doshidan
+be morgh-ha daneh dadan
+dam-e dar taarof kardan
+kafsh dar ovordan
+hendevaneh boridan
+anar dooneh kardan
+tokhmeh shekastan
+sabzeh gereh zadan
+az roo atash paridan
+ash ham zadan
+ghayem-moosh-ak bazi
+
+## jobs
+dandoon pezeshk
+doktor
+parastar
+jarrah
+atash neshan
+polis
+ashpaz
+gharson
+nanva
+ghassab
+arayeshgar
+khalaban
+mehmandar
+ranande otoboos
+ranande taxi
+postchi
+keshavarz
+baghban
+bana
+lole-kesh
+bargh-kar
+naghash
+akkas
+moallem
+ghahvechi
+najat gharigh
+fazanavard
+sarbaz
+ghazi
+sandoghdar
+negahban
+DJ
+khanandeh
+raghas
+dalghak
+shoabadebaz
+model
+morabbi
+davar
+dozd-e daryayi
+pahlevan
+mekanik
+roftegar
+dastforoosh
+khayat
+kafshdooz
+ghalibaf
+polis-e rah
+hamal
+superman
+
+## animals
+meymoon
+gorill
+fil
+zarafe
+shir
+babr
+gorbe
+sag
+asb
+gav
+khook
+goosfand
+boz
+morgh
+khoroos
+ordak
+pengooan
+flamingo
+joghd
+oghab
+tooti
+tavoos
+mar
+temsah
+ghoorbaghe
+lak-poosht
+mahi
+kooseh
+nahang
+dolfin
+hasht-pa
+kharchang
+aroos-e darya
+kangaroo
+khargoosh
+sanjab
+moosh
+khers
+shotor
+khofash
+ankaboot
+parvaneh
+zanboor-e asal
+pasheh
+halazoon
+fok
+shotormorgh
+dar-kob
+joojeh-tighi
+kalagh
+
+## sports
+football
+basketball
+tennis
+volleyball
+golf
+boks
+karate
+koshti
+shamshirbazi
+tirandazi ba kaman
+shena
+shirjeh
+moj-savari
+eski
+eskeyt
+docharkheh savari
+vazneh bardari
+bowling
+dart
+bilyard
+ping pong
+badminton
+kooh navardi
+yoga
+zhimnastik
+hoolahoop
+badbadak bazi
+parvaz ba chatr
+gitar zadan
+piano zadan
+tar zadan
+santoor zadan
+tonbak zadan
+daf zadan
+baba karam raghsidan
+bafandegi
+shatranj
+takhteh nard
+mil zadan
+tanab keshi
+alak dolak
+dav-e marathon
+
+## objects
+chatr
+gooshi
+gheychi
+doorbin
+eynak
+saat
+kelid
+nardeboon
+chakosh
+jaroo barghi
+seshoar
+ayeneh
+sham
+medad
+kooleh poshti
+chamedoon
+charkh dasti
+helikopter
+havapeyma
+moshak
+ghatar
+ghayegh
+mashin
+kontrol
+dar
+panjereh
+sandali
+takht
+yakhchal
+mashin lebasshooyi
+samavar
+estekan
+ghelyoon
+tabe
+ghashogh
+changal
+pizza
+bastani
+moz
+kolah
+kafsh
+dastkesh
+shal-gardan
+hedfon
+mikrofon
+sheypoor
+yoyo
+panke
+chaman-zan
+dastshooyi
+korsi
+ab-pash
+
+## emotions
+khoshhal
+narahat
+asabani
+tarsideh
+ghafelgir
+hoselam sar rafteh
+khasteh
+mozterb
+maghroor
+khejalati
+gij
+halam beham khord
+hayajan-zadeh
+hasood
+ashegh
+sharmandeh
+bad-akhlagh
+khiyalam rahat shod
+gorosneh
+teshneh
+mariz
+sardameh
+garmameh
+mast
+sargijeh
+bi-hoseleh
+kalafeh
+del-shekasteh
+konjkav
+tarakidam az bas khordam
+dandoon dard
+ghahr kardan

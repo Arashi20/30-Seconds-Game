@@ -571,3 +571,36 @@ def test_pantomime_teams_play_fixed_rounds_with_themes():
             room.next_turn(turn.describer_id)
     assert room.phase == "finished"
     assert room.positions == [2, 1] and room.winner == 0
+
+
+def test_pantomime_deck_is_big_unique_and_has_its_own_themes():
+    import re
+    import unicodedata
+
+    from app.game import PANTO_THEMES, load_themes
+
+    def key(word):
+        w = unicodedata.normalize("NFKD", word.casefold())
+        return re.sub(r"[^a-z0-9]", "", "".join(c for c in w if not unicodedata.combining(c)))
+
+    for lang in LANGUAGES:
+        by_theme = load_themes(lang, "pantomime")
+        assert set(by_theme) == set(PANTO_THEMES)
+        assert all(len(words) >= 30 for words in by_theme.values()), lang
+        words = [w for ws in by_theme.values() for w in ws]
+        assert len(words) >= 250
+        keys = [key(w) for w in words]  # also catches a word listed under two themes
+        assert len(keys) == len(set(keys)), [w for w, k in zip(words, keys) if keys.count(k) > 1]
+
+
+def test_pantomime_rooms_draw_from_the_pantomime_deck():
+    from app.game import PANTO_THEMES, load_themes
+
+    room, ids = make_pantomime()
+    assert list(room.theme_counts) == list(PANTO_THEMES)
+    room.set_themes(ids[0], ["jobs"])
+    room.start_game(ids[0])
+    assert room.turn.words[0] in load_themes("en", "pantomime")["jobs"]
+    classic, cids = make_room()  # classic games keep the normal deck and its themes
+    with pytest.raises(GameError, match="Unknown theme"):
+        classic.set_themes(cids[0], ["jobs"])

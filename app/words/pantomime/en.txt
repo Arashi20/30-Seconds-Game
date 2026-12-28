@@ -1,0 +1,334 @@
+# Pantomime deck (English): only words one person can act out without talking.
+# One word per line. Lines starting with # are ignored.
+# A line '## theme' puts all words below it in that theme (see PANTO_THEMES in app/game.py).
+# No countries, names or abstract ideas: if you can't show it in a minute, it doesn't belong here.
+
+## actions
+brushing teeth
+taking a shower
+sneezing
+yawning
+sleeping
+snoring
+waking up
+getting dressed
+tying shoelaces
+combing hair
+shaving
+putting on makeup
+eating spaghetti
+drinking through a straw
+eating soup
+peeling a banana
+cracking an egg
+flipping a pancake
+chopping onions
+washing the dishes
+vacuuming
+ironing
+hanging laundry
+mopping the floor
+making the bed
+taking a selfie
+texting
+calling someone
+typing
+reading a book
+writing a letter
+painting a wall
+hammering a nail
+sawing wood
+digging a hole
+watering plants
+driving a car
+riding a bike
+riding a horse
+rowing a boat
+waiting for the bus
+hailing a taxi
+walking a dog
+climbing a ladder
+crossing the street
+jumping rope
+blowing up a balloon
+blowing out candles
+opening a present
+wrapping a gift
+clapping
+waving goodbye
+hugging
+kissing
+whispering a secret
+crying
+laughing
+tiptoeing
+hiding
+sweating in the sun
+shivering in the cold
+slipping on a banana peel
+stepping on a Lego
+getting stung by a bee
+carrying heavy boxes
+pushing a car
+pulling a rope
+throwing a snowball
+building a snowman
+making a sandcastle
+lighting a campfire
+roasting marshmallows
+pitching a tent
+fishing
+milking a cow
+feeding chickens
+looking through binoculars
+juggling
+playing hide and seek
+
+## jobs
+dentist
+doctor
+nurse
+surgeon
+firefighter
+police officer
+chef
+waiter
+barista
+baker
+butcher
+hairdresser
+pilot
+flight attendant
+bus driver
+taxi driver
+mail carrier
+farmer
+gardener
+builder
+plumber
+electrician
+painter
+photographer
+teacher
+cleaner
+lifeguard
+astronaut
+soldier
+judge
+cashier
+security guard
+DJ
+singer
+drummer
+conductor
+ballet dancer
+clown
+magician
+mime artist
+model
+fitness coach
+referee
+cowboy
+pirate
+knight
+superhero
+zookeeper
+window cleaner
+traffic officer
+scientist
+tattoo artist
+lumberjack
+
+## animals
+monkey
+gorilla
+elephant
+giraffe
+lion
+tiger
+cat
+dog
+horse
+cow
+pig
+sheep
+goat
+chicken
+rooster
+duck
+penguin
+flamingo
+owl
+eagle
+parrot
+peacock
+snake
+crocodile
+frog
+turtle
+fish
+shark
+whale
+dolphin
+octopus
+crab
+jellyfish
+kangaroo
+rabbit
+squirrel
+mouse
+bear
+camel
+bat
+spider
+butterfly
+bee
+mosquito
+snail
+seal
+ostrich
+sloth
+woodpecker
+hedgehog
+
+## sports
+football
+basketball
+tennis
+volleyball
+baseball
+golf
+boxing
+karate
+wrestling
+fencing
+archery
+swimming
+diving
+surfing
+skiing
+snowboarding
+ice skating
+skateboarding
+cycling
+running a marathon
+high jump
+long jump
+pole vault
+javelin throwing
+weightlifting
+bowling
+darts
+billiards
+table tennis
+badminton
+rock climbing
+yoga
+gymnastics
+hula hoop
+kite flying
+kayaking
+skydiving
+bungee jumping
+playing guitar
+playing piano
+playing violin
+dancing
+knitting
+gardening
+playing chess
+bodybuilding
+tug of war
+
+## objects
+umbrella
+phone
+toothbrush
+scissors
+camera
+glasses
+watch
+key
+ladder
+hammer
+saw
+broom
+vacuum cleaner
+iron
+hair dryer
+mirror
+candle
+balloon
+book
+pencil
+backpack
+suitcase
+shopping cart
+wheelbarrow
+helicopter
+airplane
+rocket
+train
+boat
+car
+remote control
+door
+window
+chair
+bed
+fridge
+washing machine
+microwave
+kettle
+frying pan
+spoon
+fork
+cup of tea
+pizza
+ice cream
+banana
+hat
+shoes
+gloves
+scarf
+sunglasses
+headphones
+microphone
+trumpet
+yo-yo
+fan
+lawn mower
+toilet
+
+## emotions
+happy
+sad
+angry
+scared
+surprised
+bored
+tired
+nervous
+proud
+shy
+confused
+disgusted
+excited
+jealous
+in love
+embarrassed
+grumpy
+relieved
+hungry
+thirsty
+sick
+cold
+hot
+drunk
+dizzy
+impatient
+stressed
+lazy
+heartbroken
+curious
+stuffed after dinner
