@@ -12,7 +12,8 @@ const STRINGS = {
       "The describer taps every word their team guesses. Before the turn a die is rolled (0, 1 or 2) — that many points are subtracted from the turn's score.\n\n" +
       "Teams take turns and the describer rotates. The first team to reach the finish wins!\n\n" +
       "No time for everyone to join? Choose \"One phone\": a game master describes, the rest guesses out loud, and you just play rounds for a total score.\n\n" +
-      "⚡ Blitz!: 2 minutes per turn to clear as many cards as you can. +1 per word, +3 for a full set of 5. Skip a set if you're stuck, but the new cards take 3 seconds to show.",
+      "⚡ Blitz!: 2 minutes per turn to clear as many cards as you can. +1 per word, +3 for a full set of 5. Skip a set if you're stuck, but the new cards take 3 seconds to show.\n\n" +
+      "🎭 Pantomime: one word per turn, acted out without talking, sounds or pointing at things. Your team has 45 or 60 seconds to guess it: +1 point if they do.",
     shareLink: "Share invite link", pickTeam: "Tap a team to join it", shuffle: "Shuffle teams",
     startGame: "Start game", waitHost: "Waiting for the host to start…", team: "Team",
     you: "you", yourTurn: "You're describing!",
@@ -28,12 +29,19 @@ const STRINGS = {
     styleClassic: "Classic", styleClassicHint: "30 seconds, 5 cards and the die",
     styleBlitz: "Blitz!", styleBlitzHint: "2 minutes: clear as many cards as you can",
     rounds: "Rounds (turns per team)",
+    stylePanto: "Pantomime", stylePantoHint: "Act out 1 word, no talking",
+    seconds: "Seconds per turn",
+    pantoRules: (s) => `One word per turn. Act it out without talking, sounds or pointing at things. Your team has ${s} seconds: +1 point if they guess it.`,
+    pantoReady: (s) => `${s} seconds · act it out, no talking · +1 if guessed`,
+    startPanto: (s) => `Start ${s} seconds 🎭`, actOut: "Act this out!",
+    guessed: "Guessed! 🎉", giveUp: "Give up", pantoResult: (ok) => (ok ? "Guessed in time" : "Not guessed"),
+    yourActTurn: "You're acting! 🎭", acts: (n) => `${n} is acting`, gotIt: "Got it! 🎉",
     blitzRules: "2 minutes per turn. +1 per word, and +3 bonus when you guess all 5 cards of a set. Stuck? Skip to a new set: the cards are hidden for 3 seconds and the old set is gone for good.",
     blitzThemes: "Blitz always uses all themes.",
     blitzReady: "2 minutes · +1 per word · +3 for all 5 · skipping costs 3 s",
     skipSet: "Skip set ⏭", newCardsIn: (n) => `New cards in ${n}…`, livePoints: (n) => `⚡ ${n} point${n === 1 ? "" : "s"}`,
     blitzBreakdown: (w, s) => `${w} word${w === 1 ? "" : "s"} · ${s} full set${s === 1 ? "" : "s"} × +3`,
-    roundOf: (r, n) => `⚡ Round ${r} of ${n}`, tie: "It's a tie!",
+    roundOf: (r, n) => `Round ${r} of ${n}`, tie: "It's a tie!",
     modeTeams: "Teams", modeTeamsHint: "Everyone joins on their own phone",
     modeSolo: "One phone", modeSoloHint: "A game master describes, everyone guesses",
     soloTitle: "One-phone game",
@@ -71,7 +79,8 @@ const STRINGS = {
       "De omschrijver tikt elk geraden woord aan. Vóór de beurt wordt er gegooid met een dobbelsteen (0, 1 of 2) — dat aantal punten gaat van de score van de beurt af.\n\n" +
       "Teams zijn om de beurt en de omschrijver wisselt steeds. Het eerste team bij de finish wint!\n\n" +
       "Geen zin om iedereen te laten meedoen? Kies \"Eén telefoon\": een spelleider omschrijft, de rest raadt hardop, en jullie spelen gewoon rondes voor een totaalscore.\n\n" +
-      "⚡ Blitz!: 2 minuten per beurt om zoveel mogelijk kaarten te raden. +1 per woord, +3 voor een volle set van 5. Vast? Sla de set over, maar de nieuwe kaarten verschijnen pas na 3 seconden.",
+      "⚡ Blitz!: 2 minuten per beurt om zoveel mogelijk kaarten te raden. +1 per woord, +3 voor een volle set van 5. Vast? Sla de set over, maar de nieuwe kaarten verschijnen pas na 3 seconden.\n\n" +
+      "🎭 Pantomime: één woord per beurt, uitgebeeld zonder praten, geluiden of aanwijzen. Je team heeft 45 of 60 seconden om het te raden: +1 punt als dat lukt.",
     shareLink: "Deel uitnodigingslink", pickTeam: "Tik op een team om erbij te gaan", shuffle: "Teams husselen",
     startGame: "Start spel", waitHost: "Wachten tot de host het spel start…", team: "Team",
     you: "jij", yourTurn: "Jij mag omschrijven!",
@@ -87,12 +96,19 @@ const STRINGS = {
     styleClassic: "Klassiek", styleClassicHint: "30 seconden, 5 kaarten en de dobbelsteen",
     styleBlitz: "Blitz!", styleBlitzHint: "2 minuten: zoveel mogelijk kaarten",
     rounds: "Rondes (beurten per team)",
+    stylePanto: "Pantomime", stylePantoHint: "Beeld 1 woord uit, zonder praten",
+    seconds: "Seconden per beurt",
+    pantoRules: (s) => `Eén woord per beurt. Beeld het uit zonder praten, geluiden of aanwijzen. Je team heeft ${s} seconden: +1 punt als ze het raden.`,
+    pantoReady: (s) => `${s} seconden · uitbeelden, niet praten · +1 als het geraden is`,
+    startPanto: (s) => `Start ${s} seconden 🎭`, actOut: "Beeld dit uit!",
+    guessed: "Geraden! 🎉", giveUp: "Opgeven", pantoResult: (ok) => (ok ? "Op tijd geraden" : "Niet geraden"),
+    yourActTurn: "Jij beeldt uit! 🎭", acts: (n) => `${n} beeldt uit`, gotIt: "Geraden! 🎉",
     blitzRules: "2 minuten per beurt. +1 per woord, en +3 bonus als je alle 5 kaarten van een set raadt. Vast? Sla over naar een nieuwe set: de kaarten zijn dan 3 seconden verborgen en de oude set is weg.",
     blitzThemes: "Blitz gebruikt altijd alle thema's.",
     blitzReady: "2 minuten · +1 per woord · +3 voor alle 5 · overslaan kost 3 s",
     skipSet: "Set overslaan ⏭", newCardsIn: (n) => `Nieuwe kaarten over ${n}…`, livePoints: (n) => `⚡ ${n} punt${n === 1 ? "" : "en"}`,
     blitzBreakdown: (w, s) => `${w} woord${w === 1 ? "" : "en"} · ${s} volle set${s === 1 ? "" : "s"} × +3`,
-    roundOf: (r, n) => `⚡ Ronde ${r} van ${n}`, tie: "Gelijkspel!",
+    roundOf: (r, n) => `Ronde ${r} van ${n}`, tie: "Gelijkspel!",
     modeTeams: "Teams", modeTeamsHint: "Iedereen doet mee op z'n eigen telefoon",
     modeSolo: "Eén telefoon", modeSoloHint: "Een spelleider omschrijft, iedereen raadt",
     soloTitle: "Spel op één telefoon",
@@ -149,7 +165,7 @@ let lastTickSecond = null;
 let soundOn = store.get("sound") !== false;
 let celebrated = false;
 let createMode = "teams"; // home screen choice: "teams" or "solo"
-let createStyle = "classic"; // home screen choice: "classic" or "blitz"
+let createStyle = "classic"; // home screen choice: "classic", "blitz" or "pantomime"
 let localBlockEnd = null; // blitz: performance.now() when skipped-to cards show
 let seenFullSets = 0; // blitz: full sets already celebrated this turn
 const THEMES = ["people", "characters", "places", "food", "animals", "sports", "everyday", "fun", "nature"];
@@ -330,6 +346,8 @@ const me = () => state.players.find((p) => p.id === state.me);
 const isHost = () => state.host_id === state.me;
 const isSolo = () => state?.mode === "solo";
 const isBlitz = () => state?.style === "blitz";
+const isPanto = () => state?.style === "pantomime";
+const fixedRounds = () => isBlitz() || isPanto(); // every team plays the same number of turns
 
 function render() {
   if (!state) return;
@@ -343,6 +361,8 @@ function renderLobby() {
   const solo = isSolo();
   $("solo-intro").hidden = !solo;
   $("blitz-card").hidden = !isBlitz();
+  $("panto-card").hidden = !isPanto();
+  if (isPanto()) $("panto-rules").textContent = t("pantoRules", state.seconds);
   $("themes-card").hidden = isBlitz();
   for (const id of ["code-card", "pick-team", "lobby-teams", "shuffle-btn"]) $(id).hidden = solo;
   renderThemes();
@@ -393,13 +413,13 @@ function renderBoard(el) {
     return;
   }
   const active = state.turn?.team;
-  const blitz = isBlitz();
-  // Blitz has no finish line: bars are relative to the leader, plus a round counter.
+  const blitz = fixedRounds();
+  // Blitz and pantomime have no finish line: bars are relative to the leader, plus a round counter.
   const scale = blitz ? Math.max(1, ...state.positions) : state.target;
   let html = "";
   if (blitz) {
     const round = Math.min(state.rounds, Math.min(...state.turns_played) + 1);
-    html += `<div class="label-small round-line">${t("roundOf", round, state.rounds)}</div>`;
+    html += `<div class="label-small round-line">${isPanto() ? "🎭" : "⚡"} ${t("roundOf", round, state.rounds)}</div>`;
   }
   for (let i = 0; i < state.num_teams; i++) {
     const pos = state.positions[i];
@@ -459,17 +479,19 @@ function renderTurn() {
   prevHits = turn.hits;
 
   let html = `<div class="turn-title">${amDescriber
-    ? `<strong>${isSolo() ? t("soloTurn") : t("yourTurn")}</strong>`
-    : `<span class="team-pill t${turn.team}">${teamName(turn.team)}</span> ${t("describes", describer)}`}</div>`;
+    ? `<strong>${isPanto() ? t("yourActTurn") : isSolo() ? t("soloTurn") : t("yourTurn")}</strong>`
+    : `<span class="team-pill t${turn.team}">${teamName(turn.team)}</span> ${isPanto() ? t("acts", describer) : t("describes", describer)}`}</div>`;
 
   if (isBlitz()) {
     if (turn.phase === "ready") html += `<p class="hint blitz-hint">${t("blitzReady")}</p>`;
+  } else if (isPanto()) {
+    if (turn.phase === "ready") html += `<p class="hint blitz-hint">${t("pantoReady", state.seconds)}</p>`;
   } else if (turn.phase !== "running") {
     html += `<div class="die-wrap">${dieHtml(turn.die, rolling)}</div><div class="hint">${t("minus", turn.die)}</div>`;
   }
 
   if (turn.phase === "ready") {
-    if (amDescriber) html += `<div class="stack" style="margin-top:16px"><button class="btn primary big" data-action="start_timer">${isBlitz() ? t("startBlitz") : t("startTimer")}</button></div>`;
+    if (amDescriber) html += `<div class="stack" style="margin-top:16px"><button class="btn primary big" data-action="start_timer">${isBlitz() ? t("startBlitz") : isPanto() ? t("startPanto", state.seconds) : t("startTimer")}</button></div>`;
     else html += `<p class="hint" style="margin-top:16px">${t("waitDescriber", describer)}</p>`;
     if (isHost() && !amDescriber) html += `<button class="link" data-action="next_turn" style="margin-top:6px">${t("skip")}</button>`;
     if (isSolo() && isHost()) html += `<button class="link" data-action="end_game" style="margin-top:6px">${t("endGame")}</button>`;
@@ -481,6 +503,8 @@ function renderTurn() {
     if (isBlitz()) html += `<div class="live-score">${t("livePoints", turn.live_score)}</div>`;
     if (turn.blocked) {
       html += `<div class="blocked"><span id="blocked-num">${t("newCardsIn", Math.ceil(turn.blocked))}</span></div>`;
+    } else if (turn.words && isPanto()) {
+      html += `<p class="hint">${amDescriber ? t("actOut") : t("watching")}</p><div class="panto-word">${esc(turn.words[0])}</div>`;
     } else if (turn.words) {
       if (!amDescriber) html += `<p class="hint">${t("watching")}</p>`;
       html += wordsHtml(turn, amDescriber, newHits);
@@ -488,12 +512,13 @@ function renderTurn() {
       html += `<p class="guessing">${t("guessing")}</p>`;
     }
     if (amDescriber && isBlitz()) html += `<button class="btn secondary" data-action="skip_set" ${turn.blocked ? "disabled" : ""}>${t("skipSet")}</button>`;
+    else if (amDescriber && isPanto()) html += `<div class="stack"><button class="btn primary big" data-word="0">${t("guessed")}</button><button class="btn secondary" data-action="stop_early">${t("giveUp")}</button></div>`;
     else if (amDescriber) html += `<button class="btn secondary" data-action="stop_early">${t("allDone")}</button>`;
   } else {
-    html += `<div class="times-up">${t("timeUp")}</div>`;
+    html += `<div class="times-up">${isPanto() && turn.hits.length ? t("gotIt") : t("timeUp")}</div>`;
     html += wordsHtml(turn, true, newHits);
     html += `<div class="score-pop ${turn.score ? "" : "zero"}">+${turn.score}</div>`;
-    html += `<div class="score-calc">${isBlitz() ? t("blitzBreakdown", turn.words_guessed, turn.full_sets) : t("turnScore", turn.hits.length, turn.die)}</div>`;
+    html += `<div class="score-calc">${isBlitz() ? t("blitzBreakdown", turn.words_guessed, turn.full_sets) : isPanto() ? t("pantoResult", turn.hits.length > 0) : t("turnScore", turn.hits.length, turn.die)}</div>`;
     html += `<p class="hint" style="margin-bottom:12px">${t("fixHint")}</p>`;
     if (turn.describer_left) html += `<p class="note">${t("describerLeft", describer, teamName(turn.team))}</p>`;
     if (amDescriber) html += `<button class="btn primary big" data-action="next_turn">${isSolo() ? t("nextRound") : t("confirm")}</button>`;
@@ -599,7 +624,7 @@ function getName() {
   return name;
 }
 
-// Two pickers on the home screen: game type (classic/blitz) and mode (teams/one phone).
+// Two pickers on the home screen: game type (classic/blitz/pantomime) and mode (teams/one phone).
 for (const btn of document.querySelectorAll(".mode-pick .mode")) {
   btn.onclick = () => {
     for (const b of btn.parentElement.querySelectorAll(".mode")) {
@@ -609,8 +634,10 @@ for (const btn of document.querySelectorAll(".mode-pick .mode")) {
     if (btn.dataset.mode) createMode = btn.dataset.mode;
     if (btn.dataset.style) createStyle = btn.dataset.style;
     $("teams-row").hidden = createMode === "solo";
-    $("target-label").hidden = createStyle === "blitz";
-    $("rounds-label").hidden = createStyle !== "blitz";
+    const fixed = createStyle !== "classic"; // blitz and pantomime play a fixed number of rounds
+    $("target-label").hidden = fixed;
+    $("rounds-label").hidden = !fixed;
+    $("seconds-label").hidden = createStyle !== "pantomime";
   };
 }
 
@@ -627,7 +654,7 @@ $("create-btn").onclick = async () => {
     const password = $("password").value;
     const res = await api("/api/rooms", {
       name, lang: $("lang").value, teams: Number($("teams").value), target: Number($("target").value), password,
-      mode: createMode, style: createStyle, rounds: Number($("rounds").value),
+      mode: createMode, style: createStyle, rounds: Number($("rounds").value), seconds: Number($("seconds").value),
     });
     if (password) store.set("password", password);
     enterRoom(res.code, res.player_id);

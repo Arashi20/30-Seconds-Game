@@ -521,3 +521,53 @@ def test_blitz_one_phone_keeps_a_running_total():
     room.finish_turn()
     room.next_turn(ids[0])
     assert room.positions == [9] and room.phase == "playing"
+
+
+# ----- Pantomime -----
+
+def make_pantomime(players=4, rounds=2, seconds=60, mode="teams", seed=1):
+    room = Room("PANT", lang="en", mode=mode, style="pantomime", rounds=rounds, seconds=seconds, rng=random.Random(seed))
+    ids = [room.add_player(f"P{i}").id for i in range(1 if mode == "solo" else players)]
+    return room, ids
+
+
+def test_pantomime_is_one_word_no_die_and_45_or_60_seconds():
+    room, ids = make_pantomime(seconds=45)
+    room.start_game(ids[0])
+    turn = room.turn
+    assert len(turn.words) == 1 and turn.die == 0
+    room.start_timer(turn.describer_id, now=1000)
+    assert turn.ends_at == 1000 + 45
+    assert room.state_for(ids[0])["turn_seconds"] == 45
+    with pytest.raises(GameError, match="45 or 60"):
+        Room("X", lang="en", style="pantomime", seconds=30)
+
+
+def test_pantomime_guessed_word_stops_the_clock_and_scores_one():
+    room, ids = make_pantomime()
+    room.start_game(ids[0])
+    turn = room.turn
+    room.start_timer(turn.describer_id)
+    room.toggle_word(turn.describer_id, 0)
+    assert turn.phase == "review" and turn.score == 1
+    room.toggle_word(ids[1], 0)  # review correction: not guessed after all
+    assert turn.score == 0
+
+
+def test_pantomime_teams_play_fixed_rounds_with_themes():
+    room, ids = make_pantomime(rounds=2)
+    room.set_themes(ids[0], ["animals"])  # themes are allowed, unlike blitz
+    room.start_game(ids[0])
+    guessed = {0: [1, 1], 1: [1, 0]}
+    for r in range(2):
+        for team in (0, 1):
+            turn = room.turn
+            assert turn.team == team
+            room.start_timer(turn.describer_id)
+            if guessed[team][r]:
+                room.toggle_word(turn.describer_id, 0)
+            else:
+                room.finish_turn()
+            room.next_turn(turn.describer_id)
+    assert room.phase == "finished"
+    assert room.positions == [2, 1] and room.winner == 0

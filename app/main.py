@@ -18,10 +18,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app.game import (
-    BLITZ_SECONDS,
     DEFAULT_ROUNDS,
     DEFAULT_TARGET,
-    TURN_SECONDS,
+    PANTOMIME_SECONDS,
     GameError,
     Room,
     new_room_code,
@@ -99,6 +98,7 @@ class CreateRoom(BaseModel):
     mode: str = "teams"
     style: str = "classic"
     rounds: int = DEFAULT_ROUNDS
+    seconds: int = PANTOMIME_SECONDS[-1]
 
 
 def create_password() -> str:
@@ -134,6 +134,7 @@ async def create_room(body: CreateRoom):
             mode=body.mode,
             style=body.style,
             rounds=body.rounds,
+            seconds=body.seconds,
         )
         player = room.add_player(body.name)
     except GameError as e:
@@ -214,7 +215,7 @@ async def broadcast(room: Room) -> None:
 
 
 async def expire_turn(room: Room, turn_number: int) -> None:
-    await asyncio.sleep(BLITZ_SECONDS if room.style == "blitz" else TURN_SECONDS)
+    await asyncio.sleep(room.turn_seconds)
     if room.finish_turn(turn_number):
         await broadcast(room)
 
